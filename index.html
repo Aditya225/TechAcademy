@@ -323,7 +323,7 @@
     .whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
 
     /* ONBOARDING MODAL */
-    #ta-onboarding, #ta-onboarding *{box-sizing:border-box}
+    /* #ta-onboarding, #ta-onboarding *{box-sizing:border-box}
     #ta-onboarding{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.78);backdrop-filter:blur(7px);font-family:Inter,Arial,sans-serif}
     #ta-onboarding.ta-active{display:flex;animation:taFadeIn 0.3s ease}
     .ta-modal{position:relative;width:100%;max-width:570px;max-height:90vh;overflow-y:auto;padding:35px;border:1px solid rgba(232,168,124,0.3);border-radius:20px;background:#15151f;color:#fff;box-shadow:0 25px 80px rgba(0,0,0,0.5);animation:taSlideUp 0.35s ease}
@@ -343,7 +343,35 @@
     .ta-skip{display:block;margin:22px auto 0;padding:8px 15px;border:none;background:transparent;color:#9292a3;font-size:13px;cursor:pointer}
     .ta-skip:hover{color:#E8A87C}
     @keyframes taFadeIn{from{opacity:0}to{opacity:1}}
-    @keyframes taSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes taSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}} */
+    /* SKILL & INTERVIEW READINESS MODAL */
+/* TECHNICAL INTERVIEW READINESS MODAL */
+#ta-onboarding, #ta-onboarding *{box-sizing:border-box}
+#ta-onboarding{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.78);backdrop-filter:blur(7px);font-family:Inter,Arial,sans-serif}
+#ta-onboarding.ta-active{display:flex;animation:taFadeIn 0.3s ease}
+.ta-modal{position:relative;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;padding:30px;border:1px solid rgba(232,168,124,0.32);border-radius:20px;background:#15151f;color:#fff;box-shadow:0 25px 80px rgba(0,0,0,0.55);animation:taSlideUp 0.35s ease}
+.ta-close{position:absolute;top:16px;right:18px;width:34px;height:34px;border:none;border-radius:50%;background:#242431;color:#aaa;font-size:22px;cursor:pointer;line-height:1}
+.ta-close:hover{background:#333342;color:#fff}
+.ta-brand{color:#E8A87C;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:14px}
+.ta-banner{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.09);margin-bottom:18px;display:block}
+.ta-heading{margin:0 0 10px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(21px,3.8vw,27px);line-height:1.25;text-align:center}
+.ta-subtitle{margin:0 auto 18px;max-width:500px;color:#cbd5e1;font-size:14px;line-height:1.65;text-align:center}
+.ta-list{list-style:none;margin:0 0 18px;padding:16px 18px;border-radius:12px;background:#1c1c28;border:1px solid #2c2c3a;display:flex;flex-direction:column;gap:8px}
+.ta-list li{font-size:13px;color:#e2e8f0;line-height:1.5;padding-left:18px;position:relative}
+.ta-list li::before{content:"•";color:#E8A87C;font-weight:700;position:absolute;left:4px}
+.ta-how{background:rgba(232,168,124,0.08);border:1px solid rgba(232,168,124,0.22);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+.ta-how-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#E8A87C;margin-bottom:4px}
+.ta-how p{margin:0;font-size:13px;color:#cbd5e1;line-height:1.6}
+.ta-cta-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 22px;border-radius:12px;background:#E8A87C;color:#0f0f1a;font-size:15px;font-weight:700;text-decoration:none;transition:all 0.25s ease}
+.ta-cta-btn:hover{background:#d4915f;transform:translateY(-2px)}
+.ta-skip{display:block;margin:14px auto 0;padding:8px 15px;border:none;background:transparent;color:#9292a3;font-size:13px;cursor:pointer}
+.ta-skip:hover{color:#E8A87C}
+@keyframes taFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes taSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:480px){
+  #ta-onboarding{padding:12px}
+  .ta-modal{padding:24px 16px;border-radius:16px}
+}
     @media (max-width: 480px) {
       #ta-onboarding{padding:12px}
       .ta-modal{padding:28px 18px;border-radius:16px}
@@ -726,7 +754,7 @@
 </section>
 
 <!-- ONBOARDING MODAL -->
-<div id="ta-onboarding" aria-hidden="true">
+<!-- <div id="ta-onboarding" aria-hidden="true">
   <div class="ta-modal" role="dialog" aria-modal="true" aria-labelledby="ta-heading">
     <button type="button" class="ta-close" id="ta-close" aria-label="Close popup">&times;</button>
 
@@ -765,8 +793,57 @@
 
     <button type="button" class="ta-skip" id="ta-skip">Skip for now — Explore Website</button>
   </div>
-</div>
+</div> -->
 
+<!-- TECHNICAL INTERVIEW READINESS MODAL -->
+<div id="ta-onboarding" aria-hidden="true">
+  <div class="ta-modal" role="dialog" aria-modal="true" aria-labelledby="ta-heading">
+    <button type="button" class="ta-close" id="ta-close" aria-label="Close popup">&times;</button>
+
+    <div class="ta-brand">Techs Academy</div>
+
+    <!-- Upar generate ki gayi image ko apni assets folder me save karke yahan path set kar dein -->
+    <img
+      src="./interview-readiness-banner.png"
+      alt="Technical Interview Readiness Assessment"
+      class="ta-banner"
+    />
+
+    <h2 class="ta-heading" id="ta-heading">
+      Do you know how your technical skills compare with current industry expectations?
+    </h2>
+
+    <p class="ta-subtitle">
+      Knowing how to code is important, but can you solve real-world technical problems that companies discuss during interviews?
+    </p>
+
+    <ul class="ta-list">
+      <li>Your current technical knowledge.</li>
+      <li>Your strengths and areas for improvement.</li>
+      <li>Which topics you should focus on before your next interview.</li>
+    </ul>
+
+    <div class="ta-how">
+      <div class="ta-how-title">How does it work?</div>
+      <p>
+        Answer role-specific technical questions. Our team will review your responses and share feedback via email.
+      </p>
+    </div>
+
+    <a
+      id="ta-skill-test-link"
+      class="ta-cta-btn"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Take Technical Interview Readiness Assessment
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <button type="button" class="ta-skip" id="ta-skip">Maybe later — Continue to website</button>
+  </div>
+</div>
 <!-- FOOTER -->
 <footer>
   <p>© 2026 <span>Techs Academy</span> — Rishikesh, Uttarakhand · MSME Registered</p>
@@ -814,22 +891,23 @@
   const modal = document.getElementById("ta-onboarding");
   const closeBtn = document.getElementById("ta-close");
   const skipBtn = document.getElementById("ta-skip");
+  const ctaLink = document.getElementById("ta-skill-test-link");
 
   if (!modal || !closeBtn || !skipBtn) return;
 
-  const STORAGE_KEY = "ta_onboarding_seen";
+  const STORAGE_KEY = "ta_skill_popup_seen";
   let lastFocusedElement = null;
 
-  function trackEvent(eventName, category = "Unknown") {
+  function trackEvent(eventName, label = "Skill Readiness Popup") {
     if (window.TAAnalytics && typeof window.TAAnalytics.track === "function") {
-      window.TAAnalytics.track(eventName, category);
+      window.TAAnalytics.track(eventName, label);
     }
   }
 
-  function closeModal(action, category = "Unknown") {
+  function closeModal(action, label = "Skill Readiness Popup") {
     if (!modal.classList.contains("ta-active")) return;
 
-    trackEvent(action, category);
+    trackEvent(action, label);
 
     modal.classList.remove("ta-active");
     modal.setAttribute("aria-hidden", "true");
@@ -847,7 +925,7 @@
     modal.classList.add("ta-active");
     modal.setAttribute("aria-hidden", "false");
 
-    trackEvent("popup_shown");
+    trackEvent("skill_popup_shown");
     closeBtn.focus();
   }
 
@@ -856,55 +934,39 @@
   }
 
   closeBtn.addEventListener("click", function () {
-    closeModal("close_clicked");
+    closeModal("skill_popup_close_clicked");
   });
 
   skipBtn.addEventListener("click", function () {
-    closeModal("skip_clicked");
+    closeModal("skill_popup_skip_clicked");
   });
 
-  // Backdrop click closes popup cleanly without navigating
   modal.addEventListener("click", function (event) {
     if (event.target === modal && modal.classList.contains("ta-active")) {
-      closeModal("backdrop_clicked");
+      closeModal("skill_popup_backdrop_clicked");
     }
   });
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && modal.classList.contains("ta-active")) {
-      closeModal("close_clicked");
+      closeModal("skill_popup_close_clicked");
     }
   });
 
-  // Category selection: stays on page, records selection, and closes modal
-  const options = modal.querySelectorAll(".ta-option");
+  if (ctaLink) {
+    ctaLink.addEventListener("click", function (event) {
+      const targetHref = (ctaLink.getAttribute("href") || "").trim();
+      trackEvent("skill_test_link_clicked", targetHref || "link_pending");
+      sessionStorage.setItem(STORAGE_KEY, "true");
 
-  options.forEach(function (option) {
-    option.addEventListener("click", function (event) {
-      event.preventDefault();
-
-      const titleText = option.querySelector(".ta-option-title")?.textContent || "";
-      let category = option.dataset.category || "Unknown";
-      let eventName = option.dataset.event || "option_selected";
-
-      if (!option.dataset.category) {
-        if (titleText.includes("Student")) {
-          category = "Student";
-          eventName = "student_selected";
-        } else if (titleText.includes("Job")) {
-          category = "Job Seeker";
-          eventName = "job_seeker_selected";
-        } else {
-          category = "Professional / Employer";
-          eventName = "professional_selected";
-        }
+      // Agar abhi link set nahi hai (# ya khali), to page jump na ho
+      if (!targetHref || targetHref === "#") {
+        event.preventDefault();
+        modal.classList.remove("ta-active");
+        modal.setAttribute("aria-hidden", "true");
       }
-
-      sessionStorage.setItem("ta_selected_audience", category);
-      trackEvent(eventName, category);
-      closeModal("option_selected", category);
     });
-  });
+  }
 })();
 </script>
 </body>
