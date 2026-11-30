@@ -895,16 +895,16 @@
 
   if (!modal || !closeBtn || !skipBtn) return;
 
-  const STORAGE_KEY = "ta_skill_popup_seen";
+  const STORAGE_KEY = "ta_readiness_popup_seen";
   let lastFocusedElement = null;
 
-  function trackEvent(eventName, label = "Skill Readiness Popup") {
+  function trackEvent(eventName, label = "Technical Interview Readiness Assessment") {
     if (window.TAAnalytics && typeof window.TAAnalytics.track === "function") {
       window.TAAnalytics.track(eventName, label);
     }
   }
 
-  function closeModal(action, label = "Skill Readiness Popup") {
+  function closeModal(action, label = "Technical Interview Readiness Assessment") {
     if (!modal.classList.contains("ta-active")) return;
 
     trackEvent(action, label);
@@ -925,7 +925,7 @@
     modal.classList.add("ta-active");
     modal.setAttribute("aria-hidden", "false");
 
-    trackEvent("skill_popup_shown");
+    trackEvent("readiness_popup_shown");
     closeBtn.focus();
   }
 
@@ -933,33 +933,23 @@
     setTimeout(openModal, 2000);
   }
 
+  // Sirf explicit close/skip actions se hi modal close hoga
   closeBtn.addEventListener("click", function () {
-    closeModal("skill_popup_close_clicked");
+    closeModal("readiness_popup_close_clicked");
   });
 
   skipBtn.addEventListener("click", function () {
-    closeModal("skill_popup_skip_clicked");
+    closeModal("readiness_popup_skip_clicked");
   });
 
-  modal.addEventListener("click", function (event) {
-    if (event.target === modal && modal.classList.contains("ta-active")) {
-      closeModal("skill_popup_backdrop_clicked");
-    }
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && modal.classList.contains("ta-active")) {
-      closeModal("skill_popup_close_clicked");
-    }
-  });
+  // Outside (backdrop) click intentionally ignored so accidental clicks don't dismiss the modal
 
   if (ctaLink) {
     ctaLink.addEventListener("click", function (event) {
       const targetHref = (ctaLink.getAttribute("href") || "").trim();
-      trackEvent("skill_test_link_clicked", targetHref || "link_pending");
+      trackEvent("readiness_assessment_link_clicked", targetHref || "link_pending");
       sessionStorage.setItem(STORAGE_KEY, "true");
 
-      // Agar abhi link set nahi hai (# ya khali), to page jump na ho
       if (!targetHref || targetHref === "#") {
         event.preventDefault();
         modal.classList.remove("ta-active");
